@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="so" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SysAdmin Pro – Nidaamka Maamulka IT-ga</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-bg-grid" aria-hidden="true"></div>
+    <div class="login-bg-glow glow-a" aria-hidden="true"></div>
+    <div class="login-bg-glow glow-b" aria-hidden="true"></div>
+
+    <div class="login-wrapper">
+      <div class="login-brand-panel">
+        <div class="brand-logo large">
+          <svg viewBox="0 0 48 48" class="logo-svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="sapGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#22d3ee"/>
+                <stop offset="100%" stop-color="#2563eb"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="6" width="40" height="36" rx="10" fill="url(#sapGrad1)" opacity="0.18" stroke="url(#sapGrad1)" stroke-width="2.2"/>
+            <rect x="11" y="13" width="26" height="7" rx="2.5" fill="url(#sapGrad1)"/>
+            <rect x="11" y="23" width="26" height="7" rx="2.5" fill="#0b1630" stroke="#22d3ee" stroke-width="1.8"/>
+            <circle cx="16.5" cy="16.5" r="1.6" fill="#060d1f"/>
+            <circle cx="22" cy="16.5" r="1.6" fill="#060d1f"/>
+            <circle cx="16.5" cy="26.5" r="1.6" fill="#22d3ee"/>
+            <rect x="21" y="25.2" width="12" height="2.6" rx="1.3" fill="#3b82f6"/>
+            <path d="M16 35.5h16" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <h1 class="brand-title">SysAdmin <span>Pro</span></h1>
+            <p class="brand-subtitle">Nidaamka Dhammeystiran ee Maamulka IT-ga</p>
+          </div>
+        </div>
+
+        <p class="login-intro">
+          Hal meel ka maamul isticmaalayaasha, shaqaalaha IT-ga, kombiyuutarrada, qalabka, server-yada, shabakadaha, codsiyada taageerada, dayactirka, rukhsadaha software-ka, maaliyadda iyo warbixinnada.
+        </p>
+
+        <div class="login-features">
+          <div class="login-feature-item">
+            <span class="lf-dot"></span>
+            <span>Xakamaynta oggolaanshaha ku salaysan xilalka (6 nooc oo user ah)</span>
+          </div>
+          <div class="login-feature-item">
+            <span class="lf-dot"></span>
+            <span>Maamulka qalabka, server-yada, shabakadaha iyo QR Code gaar ah</span>
+          </div>
+          <div class="login-feature-item">
+            <span class="lf-dot"></span>
+            <span>Dashboard toos ah, jaantusyo SVG/Canvas iyo warbixinno CSV</span>
+          </div>
+          <div class="login-feature-item">
+            <span class="lf-dot"></span>
+            <span>Dark Mode &amp; Light Mode oo ku habboon Computer, Tablet iyo Mobile</span>
+          </div>
+        </div>
+
+        <div class="login-demo-notice">
+          <strong>Fiiro Gaar ah (Demo Waxbarasho):</strong> Nidaamkani wuxuu isticmaalaa <code>localStorage</code> oo keliya. Amnigan ma aha mid loogu talagalay nidaam dhab ah; fadlan ha gelin xog ama password-yo dhab ah.
+        </div>
+      </div>
+
+      <div class="login-card">
+        <div class="login-card-top">
+          <h2>Soo Gal Nidaamka</h2>
+          <p>Geli magacaaga isticmaalaha iyo password-kaaga si aad u bilowdo.</p>
+        </div>
+
+        <form id="login-form" novalidate autocomplete="off">
+          <div class="form-group">
+            <label for="login-username">Username <span class="req">*</span></label>
+            <div class="input-icon-wrap">
+              <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+              <input type="text" id="login-username" placeholder="Tusaale: admin" required autocomplete="off">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="login-password">Password <span class="req">*</span></label>
+            <div class="input-icon-wrap">
+              <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              <input type="password" id="login-password" placeholder="Geli password-ka" required autocomplete="off">
+              <button type="button" class="toggle-pw-btn" data-target="login-password" aria-label="Muuji ama qari password-ka" title="Muuji / Qari password-ka">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="login-error" class="alert alert-danger hidden" role="alert"></div>
+
+          <button type="submit" id="login-submit" class="btn btn-primary btn-block btn-lg">
+            <span>Gal System-ka</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </form>
+
+        <details class="demo-guide">
+          <summary>Tilmaamaha Demo-ga (Accounts-ka Tijaabada ah)</summary>
+          <div class="demo-guide-body">
+            <p class="small-muted">Guji username si uu si degdeg ah u buuxiyo gelitaanka (password-ka demo-ga IT-gu waa <code>4774</code>, Other Users-kuna waa <code>123</code>).</p>
+            <div class="demo-chips">
+              <button type="button" class="demo-chip" data-demo-user="admin">admin <span>System Admin</span></button>
+              <button type="button" class="demo-chip" data-demo-user="manager">manager <span>IT Manager</span></button>
+              <button type="button" class="demo-chip" data-demo-user="netadmin">netadmin <span>Network Admin</span></button>
+              <button type="button" class="demo-chip" data-demo-user="helpdesk">helpdesk <span>Help Desk</span></button>
+              <button type="button" class="demo-chip" data-demo-user="tech1">tech1 <span>IT Technician</span></button>
+              <button type="button" class="demo-chip" data-demo-user="staff1">staff1 <span>Other Users</span></button>
+            </div>
+          </div>
+        </details>
+
+        <div class="login-theme-row">
+          <button type="button" class="btn btn-ghost btn-sm" id="login-theme-toggle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <span id="login-theme-label">Light Mode</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP SHELL -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- SIDEBAR BACKDROP (mobile) -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar" aria-label="Menu-ga ugu weyn">
+      <div class="sidebar-header">
+        <div class="brand-logo">
+          <svg viewBox="0 0 48 48" class="logo-svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="sapGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#22d3ee"/>
+                <stop offset="100%" stop-color="#2563eb"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="6" width="40" height="36" rx="10" fill="url(#sapGrad2)" opacity="0.2" stroke="url(#sapGrad2)" stroke-width="2.2"/>
+            <rect x="11" y="13" width="26" height="7" rx="2.5" fill="url(#sapGrad2)"/>
+            <rect x="11" y="23" width="26" height="7" rx="2.5" fill="#0b1630" stroke="#22d3ee" stroke-width="1.8"/>
+            <circle cx="16.5" cy="16.5" r="1.6" fill="#060d1f"/>
+            <circle cx="22" cy="16.5" r="1.6" fill="#060d1f"/>
+            <circle cx="16.5" cy="26.5" r="1.6" fill="#22d3ee"/>
+            <rect x="21" y="25.2" width="12" height="2.6" rx="1.3" fill="#3b82f6"/>
+            <path d="M16 35.5h16" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <div class="brand-text">
+            <strong>SysAdmin <span>Pro</span></strong>
+            <small>Maamulka IT-ga</small>
+          </div>
+        </div>
+        <button type="button" id="sidebar-close-btn" class="icon-btn mobile-only" aria-label="Xir sidebar-ka">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav id="sidebar-nav" class="sidebar-nav">
+        <!-- Populated dynamically with role filtering -->
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" id="sidebar-logout-btn" class="nav-item nav-logout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Ka Bax</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- CONTENT AREA -->
+    <div class="content-area">
+      <!-- TOP NAVIGATION -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="sidebar-toggle-btn" class="icon-btn" aria-label="Fur ama xir menu-ga">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="page-heading">
+            <h1 id="topbar-title">Dashboard-ka</h1>
+            <p id="topbar-subtitle">Dulmarka guud ee nidaamka SysAdmin Pro</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="topbar-search-wrap" title="Raadis degdeg ah">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="global-search-input" placeholder="Raadi qalab, user, ticket..." autocomplete="off">
+            <div id="global-search-results" class="global-search-dropdown hidden"></div>
+          </div>
+
+          <button type="button" id="theme-toggle-btn" class="icon-btn" title="Beddel Light/Dark Mode" aria-label="Beddel midabka shaashadda">
+            <svg id="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg id="theme-icon-moon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+
+          <button type="button" id="topbar-notif-btn" class="icon-btn notif-btn" title="Ogeysiisyada" aria-label="Ogeysiisyada">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span id="topbar-notif-badge" class="badge-dot hidden">0</span>
+          </button>
+
+          <div class="user-menu">
+            <div class="user-avatar" id="topbar-user-avatar">SA</div>
+            <div class="user-info">
+              <strong id="topbar-user-name">Admin</strong>
+              <small id="topbar-user-role">System Administrator</small>
+            </div>
+          </div>
+
+          <button type="button" id="topbar-logout-btn" class="btn btn-outline-danger btn-sm hide-xs" title="Ka Bax">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            <span>Ka Bax</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- MAIN DYNAMIC VIEW CONTAINER -->
+      <main id="main-content" class="main-content" tabindex="-1">
+        <!-- Views injected & updated by script.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- REUSABLE MODAL -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="modal-dialog" class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-title">Cinwaanka</h3>
+        <button type="button" id="modal-close-btn" class="icon-btn" aria-label="Xir daaqadda">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer hidden"></div>
+    </div>
+  </div>
+
+  <!-- CONFIRMATION DIALOG -->
+  <div id="confirm-overlay" class="modal-overlay hidden" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h3 id="confirm-title">Xaqiiji Hawsha</h3>
+        <button type="button" id="confirm-close-btn" class="icon-btn" aria-label="Xir">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-message">Ma hubtaa inaad tirtirto xogtan?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="confirm-cancel-btn" class="btn btn-secondary">Jooji</button>
+        <button type="button" id="confirm-ok-btn" class="btn btn-danger">Haa, Xaqiiji</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATIONS -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
